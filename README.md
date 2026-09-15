@@ -3,10 +3,12 @@
 SpotMi3 ialah alat bantuan pintar yang direka khusus untuk memudahkan pengurusan masa dengan lebih pantas dan efisien.
 
 ## ⚠️ Keperluan & Nota Penting Sebelum Mula
+
 * **Pelayar Rasmi:** Mesti menggunakan pelayar **Google Chrome**.
-* **Portal Sasaran:** Sambungan ini **hanya berfungsi pada web rasmi tersebut sahaja** di [https://spotme.jdn.gov.my](https://spotme.jdn.gov.my).
-* **Keadaan Halaman:** Anda perlu melog masuk ke papan pemuka di [https://spotme.jdn.gov.my/dashboard/pegawai](https://spotme.jdn.gov.my/dashboard/pegawai) dan **biarkan halaman web tersebut sentiasa terbuka**. 
-* **Fungsi Auto:** Masa dan maklumat akan dimasukkan secara automatik (*auto-fill*). Jangan tutup tab portal semasa proses pengisian berjalan.
+* **Log Masuk:** Akses portal dan log masuk ke akaun anda seperti biasa.
+* **Tetapkan Masa:** Klik ikon **SPOT-Mi3**, masukkan maklumat serta tetapan masa yang dikehendaki, lalu klik **Simpan Tetapan**.
+* **Dashboard Pegawai:** Buka halaman ini dan biarkan tabnya sentiasa terbuka. Sistem akan merekod masa secara automatik di latar belakang walaupun anda menggunakan tab lain.
+* **Log Keluar:** Selesai pengisian atau sesi harian, log keluar daripada akaun anda.
 
 ---
 
@@ -69,6 +71,6 @@ Berikut adalah panduan ringkas cara mengurus dan menggunakan sambungan SpotMi3:
 
 ---
 
-* **Paparan Menu Utama:** Akses sambungan yang telah dipinkan pada laman web portal untuk mula menggunakan tetapan borang harian dan pengisian masa secara automatik.
+* **Paparan Menu Utama:** Akses sambungan yang telah dipinkan pada laman web portal untuk mula menggunakan tetapan borang harian. Masa akan direkodkan secara automatik pada sistem berdasarkan tetapan masa yang telah ditetapkan.
 
 <img width="1920" height="1080" alt="630367638-28c7f230-1eb6-41ea-8cc5-a2c33b123d2a" src="https://github.com/user-attachments/assets/1b8c82fe-6b28-4344-8b84-3f6ddbda84fd" />
