@@ -143,8 +143,12 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
         const monthNeedsCheck = license.lastCheckMonth !== currentMonth;
         const expiredRetryDue = locallyExpired && license.lastExpiredRefreshDate !== todayKey;
         const dailyRetryDue = license.lastLicenseAttemptDate !== todayKey;
+        const daysUntilExpiry = Number.isFinite(cachedExpiry)
+            ? Math.ceil((cachedExpiry - now.getTime()) / 86400000)
+            : -1;
+        const renewalWindowCheckDue = daysUntilExpiry <= WARNING_DAYS && dailyRetryDue;
 
-        if ((monthNeedsCheck && dailyRetryDue) || expiredRetryDue || (!license.licenseCheckedAt && dailyRetryDue)) {
+        if ((monthNeedsCheck && dailyRetryDue) || expiredRetryDue || renewalWindowCheckDue || (!license.licenseCheckedAt && dailyRetryDue)) {
             try {
                 console.log('[SPOT-MI3] Semakan lesen server (' + (monthNeedsCheck ? 'bulanan' : 'pengesahan') + ')...');
                 const data = await refreshLicense(email, currentMonth, monthNeedsCheck ? 'monthly' : 'expired-refresh');
