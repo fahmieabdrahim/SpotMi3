@@ -81,7 +81,6 @@ chrome.runtime.onInstalled.addListener(() => {
 chrome.runtime.onStartup.addListener(() => {
     chrome.power.requestKeepAwake('system');
     scheduleAllAlarms();
-    refreshLicenseStatus();
 });
 
 // 3. Listener untuk Update Tetapan dari Popup
