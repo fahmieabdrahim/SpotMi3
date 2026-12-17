@@ -5,8 +5,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const defaults = {
         'userEmail': '',
         'userName': '',
-        'ulasan': 'BDR',
-        'sebab_bdr': 'Jarak perjalanan yang jauh ke pejabat serta peningkatan kos bahan api',
+        'ulasan': 'HBH',
+        'sebab_bdr': 'Hari Bekerja Hibrid (HBH)',
         'sebab_lewat': 'Tiada',
         'sebab_kurang_jam': 'Tiada',
         'catatan_tugasan': 'Menyediakan reka bentuk grafik mengikut arahan dan tempoh pelaksanaan yang ditetapkan',
@@ -20,6 +20,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 2. Semak pendaftaran pengguna
     chrome.storage.local.get(ids, async (data) => {
+        // Migrasi nilai lalai lama kepada nilai HBH baharu tanpa menimpa tetapan tersuai.
+        const migrated = {};
+        if (data.ulasan === 'BDR') migrated.ulasan = 'HBH';
+        if (data.sebab_bdr === 'Jarak perjalanan yang jauh ke pejabat serta peningkatan kos bahan api') {
+            migrated.sebab_bdr = 'Hari Bekerja Hibrid (HBH)';
+        }
+        if (Object.keys(migrated).length) {
+            await chrome.storage.local.set(migrated);
+            Object.assign(data, migrated);
+        }
+
         const savedEmail = data.userEmail;
 
         if (!savedEmail) {
