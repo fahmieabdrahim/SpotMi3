@@ -22,9 +22,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     chrome.storage.local.get(ids, async (data) => {
         // Migrasi nilai lalai lama kepada nilai HBH baharu tanpa menimpa tetapan tersuai.
         const migrated = {};
-        if (data.ulasan === 'BDR') migrated.ulasan = 'HBH';
-        if (data.sebab_bdr === 'Jarak perjalanan yang jauh ke pejabat serta peningkatan kos bahan api') {
-            migrated.sebab_bdr = 'Hari Bekerja Hibrid (HBH)';
+        const oldUlasan = String(data.ulasan || '').trim().toUpperCase();
+        const oldSebab = String(data.sebab_bdr || '').trim().toLowerCase();
+        if (oldUlasan === 'BDR') migrated.ulasan = defaults.ulasan;
+        if (oldSebab.includes('jarak perjalanan yang jauh ke pejabat')) {
+            migrated.sebab_bdr = defaults.sebab_bdr;
         }
         if (Object.keys(migrated).length) {
             await chrome.storage.local.set(migrated);
