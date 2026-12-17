@@ -1,4 +1,4 @@
 {
-  "version": "1.0.2",
-  "releaseNotes": "Updater mengesan folder pemasangan SpotMi3 secara automatik melalui profil Google Chrome."
+  "version": "1.0.3",
+  "releaseNotes": "Penyelarasan status lesen Popup dan Floating Buddy serta pengesahan lesen sebelum automasi."
 }
