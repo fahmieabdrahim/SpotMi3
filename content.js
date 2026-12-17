@@ -121,7 +121,7 @@ function ensureFloatingBuddy() {
     wrap.id = 'spotmi3-page-buddy';
     wrap.innerHTML = `
         <div id="spotmi3-page-bubble" title="Klik untuk kemaskini status">
-            <div id="spotmi3-buddy-state" style="font-weight: 700; color: #1e7e34;">Status: Aktif</div>
+            <div id="spotmi3-buddy-state" style="font-weight: 700; color: #856404;">Status: Menunggu pengesahan</div>
             <div id="spotmi3-buddy-done" style="color: #444; margin-top: 2px;">Selesai: Belum ada</div>
             <div id="spotmi3-buddy-next" style="color: #444; margin-top: 2px;">Menunggu: -</div>
         </div>
@@ -174,7 +174,7 @@ function renderFloatingBuddy() {
             return;
         }
 
-        chrome.storage.local.get(['nextWaiting', 'liveStatus'], (st) => {
+        chrome.storage.local.get(['nextWaiting', 'liveStatus', 'licenseStatus', 'licenseType'], (st) => {
             try {
                 if (chrome.runtime.lastError) {
                     stopBuddyMonitor();
@@ -224,8 +224,14 @@ function renderFloatingBuddy() {
         btn.style.background = bgColor;
         setFloatingBuddyAnim(btn, animClass);
 
-        stateEl.textContent = 'Status: Aktif';
-        stateEl.style.color = '#1e7e34';
+        const licenseLabels = {
+            ACTIVE: st.licenseType === 'PRO' ? 'Status: Aktif (PRO)' : 'Status: Aktif (Percubaan)',
+            EXPIRED: 'Status: Langganan Tamat',
+            UNKNOWN: 'Status: Tidak Dapat Disahkan'
+        };
+        const licenseStatus = st.licenseStatus || 'UNKNOWN';
+        stateEl.textContent = licenseLabels[licenseStatus] || 'Status: Menunggu Pengesahan';
+        stateEl.style.color = licenseStatus === 'ACTIVE' ? '#1e7e34' : (licenseStatus === 'EXPIRED' ? '#c82333' : '#856404');
         doneEl.textContent = doneText;
         doneEl.style.color = doneColor;
             nextEl.textContent = `Menunggu: ${nextText}`;
@@ -283,7 +289,7 @@ if (document.readyState === 'loading') {
 try {
     if (chrome && chrome.storage && chrome.storage.onChanged) {
         chrome.storage.onChanged.addListener((changes, area) => {
-            if (!buddyContextInvalid && area === 'local' && (changes.liveStatus || changes.nextWaiting)) {
+            if (!buddyContextInvalid && area === 'local' && (changes.liveStatus || changes.nextWaiting || changes.licenseStatus || changes.licenseType)) {
                 renderFloatingBuddy();
             }
         });
