@@ -1,4 +1,4 @@
 {
-  "version": "1.0.1",
-  "releaseNotes": "Pemeriksaan versi dan updater melalui GitHub."
+  "version": "1.0.2",
+  "releaseNotes": "Updater mengesan folder pemasangan SpotMi3 secara automatik melalui profil Google Chrome."
 }
