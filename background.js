@@ -95,49 +95,46 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 });
 
-// 4. Listener apabila Alarm berbunyi (Semak Bulan Sekali & Amaran 3 Hari)
+// 4. Listener apabila Alarm berbunyi (Semak lesen setiap automasi)
 chrome.alarms.onAlarm.addListener(async (alarm) => {
     if (alarm.name === 'midnightReset') return;
 
-    const action = alarm.name; 
+    const action = alarm.name;
     const finalAction = (action.startsWith('p')) ? 'daftarPergerakan' : action;
-    
     console.log(`[SPOT-MI3] Alarm berbunyi: ${action}. Melakukan: ${finalAction}`);
-    
+
     chrome.storage.local.get(null, async (res) => {
-        setLiveStatus({ lastText: `Sedang proses ${formatActionLabel(action)}...`, state: 'running' });
-        const email = res.userEmail;
+        const email = (res.userEmail || "").trim();
 
-        if (email) {
-            try {
-                const today = new Date();
-                const currentMonth = today.toISOString().slice(0, 7); 
-                
-                let statusAktif = res.statusCache || "ACTIVE";
-                let expiryDate = res.expiryDate;
+        if (!email) {
+            chrome.storage.local.set({ licenseStatus: "UNKNOWN" });
+            setLiveStatus({ lastText: 'Sila daftar SpotMi3 terlebih dahulu', state: 'error' });
+            return;
+        }
 
-                if (res.lastCheckMonth !== currentMonth) {
-                    console.log("[SPOT-MI3] Menyemak status lesen bulanan dengan pelayan...");
-                    const response = await fetch(`${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}`);
-                    const data = await response.json();
+        setLiveStatus({ lastText: `Mengesahkan lesen sebelum ${formatActionLabel(action)}...`, state: 'running' });
 
-                    statusAktif = data.status;
-                    expiryDate = data.expiryDate;
+        try {
+            // Semak terus dengan server pada setiap alarm; cache lama tidak digunakan untuk membenarkan automasi.
+            const response = await fetch(`${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&name=${encodeURIComponent(res.userName || "Pengguna Baru")}`, {
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-                    chrome.storage.local.set({ 
-                        statusCache: statusAktif, 
-                        expiryDate: expiryDate,
-                        lastCheckMonth: currentMonth 
-                    });
-                }
+            const data = await response.json();
+            const checkedAt = Date.now();
 
-                if (expiryDate) {
-                    const expTime = new Date(expiryDate).getTime();
-                    const nowTime = today.getTime();
-                    const diffDays = Math.ceil((expTime - nowTime) / (1000 * 60 * 60 * 24));
+            if (data.status === "ACTIVE") {
+                await chrome.storage.local.set({
+                    licenseStatus: "ACTIVE",
+                    licenseType: data.type || "TRIAL",
+                    licenseExpiry: data.expiryDate || "",
+                    licenseCheckedAt: checkedAt
+                });
 
+                if (data.expiryDate) {
+                    const diffDays = Math.ceil((new Date(data.expiryDate).getTime() - Date.now()) / 86400000);
                     if (diffDays <= 3 && diffDays >= 0) {
-                        console.warn(`[SPOT-MI3] AMARAN: Langganan tamat dalam ${diffDays} hari.`);
                         chrome.notifications.create({
                             type: 'basic',
                             iconUrl: 'icon.png',
@@ -147,14 +144,25 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
                         });
                     }
                 }
-
-                if (statusAktif !== "ACTIVE") {
-                    console.warn("[SPOT-MI3] Langganan tidak aktif. Automasi dibatalkan.");
-                    return;
-                }
-            } catch (err) {
-                console.error("[SPOT-MI3] Ralat menyemak pelayan lesen, meneruskan cache sedia ada:", err);
+            } else if (data.status === "EXPIRED") {
+                await chrome.storage.local.set({
+                    licenseStatus: "EXPIRED",
+                    licenseType: "",
+                    licenseExpiry: data.expiryDate || "",
+                    licenseCheckedAt: checkedAt
+                });
+                setLiveStatus({ lastText: 'Langganan tamat. Automasi dihentikan.', state: 'error' });
+                console.warn("[SPOT-MI3] Lesen tamat. Automasi dibatalkan.");
+                return;
+            } else {
+                throw new Error(data.message || "Status lesen tidak sah daripada server");
             }
+        } catch (err) {
+            // Fail closed: jika status tidak dapat disahkan, jangan jalankan automasi.
+            await chrome.storage.local.set({ licenseStatus: "UNKNOWN", licenseCheckedAt: Date.now() });
+            setLiveStatus({ lastText: 'Lesen tidak dapat disahkan. Automasi dihentikan.', state: 'error' });
+            console.error("[SPOT-MI3] Gagal mengesahkan lesen; automasi dibatalkan:", err);
+            return;
         }
 
         triggerAutomation(finalAction, res);
@@ -162,7 +170,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
 
     setTimeout(() => {
         scheduleAllAlarms();
-    }, 5000); 
+    }, 5000);
 });
 
 // 5. Fungsi Automasi
