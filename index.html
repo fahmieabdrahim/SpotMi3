@@ -34,12 +34,6 @@ footer{padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid var
 </style>
 </head>
 <body>
-<header class="wrap">
-<nav>
-<a class="brand" href="#"><span class="logo">S3</span><span>SPOTMI3</span></a>
-<div class="navlinks"><a href="#fungsi">Fungsi</a><a href="#pemasangan">Cara Pasang</a></div>
-</nav>
-</header>
 <main>
 <div class="wrap hero">
 <div>
@@ -89,10 +83,9 @@ footer{padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid var
 </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> SpotMi3 · Pembantu Pengurusan Masa</span><span><a href="https://github.com/fahmieabdrahim/SpotMi3">GitHub Repository</a> · <a href="https://github.com/fahmieabdrahim/SpotMi3/issues">Bantuan / Laporkan masalah</a></span></div></footer>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> SpotMi3 · Pembantu Pengurusan Masa</span></div></footer>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
-fetch("https://raw.githubusercontent.com/fahmieabdrahim/SpotMi3/main/version.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{if(v.version)document.getElementById("version").textContent=v.version}).catch(()=>{});
 </script>
 </body>
 </html>
