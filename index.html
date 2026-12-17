@@ -3,89 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="SpotMi3 — pembantu pengurusan masa untuk portal JDN SpotMe. Muat turun, pasang dan urus tetapan masa dengan mudah.">
 <title>SpotMi3 — Pembantu Pengurusan Masa</title>
 <style>
-:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:rgba(255,255,255,.1);--text:#edf5ff;--muted:#9eb1c9;--blue:#58a6ff;--green:#39d6a0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#34d399);display:grid;place-items:center;color:#071426;font-weight:900}
-.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
-.hero{padding:86px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9ccaff;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.25);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(42px,6vw,66px);line-height:1.06;letter-spacing:-.045em;margin:20px 0}.gradient{background:linear-gradient(90deg,#8bc5ff,#65e3bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--muted);max-width:590px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border-radius:12px;font-weight:750;font-size:14px;transition:.2s;border:1px solid var(--line)}
-.btn-primary{background:linear-gradient(110deg,#60a5fa,#34d399);color:#061629;border:0;box-shadow:0 10px 30px rgba(52,211,153,.14)}.btn:hover{transform:translateY(-2px)}.btn-secondary{background:rgba(255,255,255,.04)}
-.small-note{font-size:12px;color:var(--muted);margin-top:14px}
-.preview{background:linear-gradient(145deg,#142d4b,#0b1b30);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.28);transform:rotate(1deg)}
-.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
-.mock-card{background:#f7fafc;color:#203247;border-radius:14px;padding:17px;margin-top:12px}.mock-title{font-size:12px;color:#58718c;font-weight:800;margin-bottom:12px}.mock-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e6edf4;font-size:12px}.mock-row:last-child{border:0}.mock-time{font-weight:800;color:#2466a8}.mock-save{margin-top:13px;border-radius:8px;background:#438fe0;color:white;text-align:center;padding:10px;font-size:12px;font-weight:800}
-section{padding:70px 0;border-top:1px solid var(--line)}.section-head{text-align:center;max-width:650px;margin:0 auto 36px}.kicker{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:10px 0}.section-head p{color:var(--muted);margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:17px}.feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(88,166,255,.12);font-size:20px}.feature h3{font-size:16px;margin:16px 0 6px}.feature p{font-size:13px;color:var(--muted);margin:0}
-.download-panel{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:32px;border-radius:22px;background:linear-gradient(120deg,#12375a,#10463f);border:1px solid rgba(112,221,193,.22)}.download-panel h2{font-size:27px;line-height:1.2;margin:0 0 8px}.download-panel p{margin:0;color:#c0d7e8;font-size:14px}.version{font-size:12px;color:#c2d9e9;margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.step{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#142b45}.step-body{padding:19px}.step-number{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.12em}.step h3{margin:5px 0;font-size:17px}.step p{margin:0;color:var(--muted);font-size:13px}
-.notice{padding:18px 20px;border:1px solid rgba(255,196,93,.25);background:rgba(255,196,93,.07);border-radius:14px;color:#d8c8a8;font-size:13px;margin-top:22px}.notice strong{color:#ffe0a0}
-footer{padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:center;text-align:center;gap:20px;flex-wrap:wrap}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:60px 0}.preview{max-width:500px}.features{grid-template-columns:repeat(2,1fr)}.download-panel{align-items:flex-start;flex-direction:column}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1100px)}.navlinks{gap:13px;font-size:12px}.navlinks a:first-child{display:none}.hero{padding:48px 0}.features,.steps{grid-template-columns:1fr}.download-panel{padding:24px}.preview{transform:none}}
+:root{--ink:#172033;--muted:#667085;--blue:#2563eb;--blue-dark:#1746a2;--pale:#eff6ff;--line:#e7ebf1;--surface:#fff;--soft:#f7f9fc;--green:#15966b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+.site-header{height:76px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:850;letter-spacing:-.04em}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#3b82f6,#14b88a);display:grid;place-items:center;color:white;font-weight:900;font-size:17px;box-shadow:0 5px 14px #2563eb30}.navlinks{display:flex;align-items:center;gap:28px;color:#596579;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--blue)}.nav-download{padding:9px 16px;border-radius:9px;background:var(--blue);color:#fff!important}
+.hero{padding:76px 0 65px;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #dbeafe;background:#f3f8ff;color:#2459b8;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.status-dot{width:7px;height:7px;border-radius:50%;background:#16a36f}h1{font-size:clamp(40px,5.4vw,61px);line-height:1.1;letter-spacing:-.055em;margin:19px 0 17px}.accent{color:var(--blue)}.lead{max-width:570px;color:var(--muted);font-size:17px;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid var(--line);transition:.18s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px #2563eb26}.btn-primary:hover{background:var(--blue-dark)}.btn-light{background:#fff;color:#344054}.micro{font-size:12px;color:#8791a2;margin-top:13px}
+.product-showcase{border:1px solid #e5eaf2;border-radius:15px;background:#fff;box-shadow:0 18px 55px #243b5a12;overflow:hidden}.showcase-head{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.showcase-brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800}.mini-logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(145deg,#3b82f6,#14b88a);display:grid;place-items:center;color:white;font-size:12px}.version{font-size:11px;color:#667085;background:#f2f4f7;padding:4px 8px;border-radius:5px}.showcase-body{padding:22px;background:#f8fafc}.panel-title{font-size:11px;font-weight:850;letter-spacing:.08em;color:#526178;margin-bottom:13px}.mock-panel{background:#fff;border:1px solid #e7ebf1;border-radius:10px;padding:15px 17px}.mock-row{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid #edf0f4;font-size:12px;color:#596579}.mock-row:last-child{border:0}.mock-time{font-weight:800;color:#2364bd}.mock-action{margin-top:13px;background:#2563eb;color:#fff;text-align:center;border-radius:7px;padding:9px;font-size:11px;font-weight:800}.showcase-foot{display:flex;gap:17px;flex-wrap:wrap;padding:14px 19px;color:#687386;font-size:11px}.showcase-foot span:before{content:"✓";color:var(--green);font-weight:900;margin-right:6px}
+section{padding:62px 0;border-top:1px solid var(--line)}.section-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:27px}.section-kicker{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-top h2{font-size:clamp(27px,3.4vw,36px);letter-spacing:-.04em;line-height:1.2;margin:7px 0 0}.section-top p{max-width:460px;color:var(--muted);font-size:13px;margin:0}
+.product-card{display:grid;grid-template-columns:76px 1fr auto;gap:20px;align-items:center;padding:23px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.2s}.product-card:hover{border-color:#bfd4fb;box-shadow:0 10px 28px #1d355710}.product-icon{width:68px;height:68px;border-radius:13px;background:linear-gradient(145deg,#eaf2ff,#e7faf3);display:grid;place-items:center;color:#2363c5;font-size:26px;font-weight:900}.product-info h3{font-size:18px;margin:0 0 3px}.product-info p{font-size:13px;color:var(--muted);margin:0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tag{font-size:10px;font-weight:700;color:#53647c;background:#f1f4f8;border-radius:5px;padding:4px 8px}.product-action{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.product-action small{font-size:11px;color:#8791a2}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:21px;border:1px solid var(--line);border-radius:11px;background:#fff}.feature-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--pale);border-radius:9px;font-size:18px}.feature h3{font-size:14px;margin:13px 0 5px}.feature p{font-size:12px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.step{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}.step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f0f3f8;border-bottom:1px solid var(--line)}.step-body{padding:17px 19px}.step-number{font-size:10px;color:var(--blue);font-weight:850;letter-spacing:.12em}.step h3{margin:4px 0;font-size:15px}.step p{margin:0;color:var(--muted);font-size:12px}.notice{padding:16px 18px;border:1px solid #f3dfb3;background:#fffbf2;border-radius:9px;color:#80652f;font-size:12px;margin-top:19px}.notice strong{color:#614817}
+footer{margin-top:10px;padding:25px 0;border-top:1px solid var(--line);color:#8992a2;font-size:11px}.footer-inner{display:flex;justify-content:center;text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:35px;padding:55px 0}.product-showcase{max-width:560px}.section-top{align-items:flex-start;flex-direction:column}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:calc(100% - 30px)}.site-header{height:66px}.navlinks{gap:14px;font-size:11px}.navlinks a:first-child{display:none}.nav-download{padding:8px 10px}.brand{font-size:16px}.hero{padding:43px 0}.lead{font-size:15px}.features,.steps{grid-template-columns:1fr}.product-card{grid-template-columns:54px 1fr;gap:13px;padding:16px}.product-icon{width:52px;height:52px;font-size:21px}.product-action{grid-column:1/-1;align-items:stretch}.product-action .btn{width:100%}.showcase-body{padding:14px}}
 </style>
 </head>
 <body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="SpotMi3"><span class="logo">S3</span><span>SpotMi3</span></a>
+    <nav class="navlinks" aria-label="Navigasi utama">
+      <a href="#produk">Produk</a><a href="#fungsi">Fungsi</a><a href="#pemasangan">Panduan</a>
+      <a class="nav-download" href="https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip">Muat Turun</a>
+    </nav>
+  </div>
+</header>
 <main>
 <div class="wrap hero">
-<div>
-<span class="eyebrow"><span class="dot"></span> Pembantu masa untuk JDN SpotMe</span>
-<h1>Urus masa kerja.<br><span class="gradient">Dengan lebih mudah.</span></h1>
-<p class="lead">SpotMi3 membantu mengurus tetapan masa dan maklumat pergerakan pada portal JDN SpotMe melalui sambungan Google Chrome yang ringkas dan mudah dikonfigurasi.</p>
-<div class="actions">
-<a class="btn btn-primary" href="https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip">↓ Muat Turun SpotMi3</a>
-<a class="btn btn-secondary" href="#pemasangan">Panduan Pemasangan →</a>
+  <div>
+    <span class="eyebrow"><span class="status-dot"></span> Alat produktiviti · Google Chrome</span>
+    <h1>Pengurusan masa kerja, <span class="accent">lebih mudah.</span></h1>
+    <p class="lead">SpotMi3 ialah pembantu untuk portal JDN SpotMe. Urus tetapan masa dan maklumat borang melalui satu panel Chrome yang ringkas dan mudah dikonfigurasi.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip">↓ Muat Turun SpotMi3</a>
+      <a class="btn btn-light" href="#pemasangan">Lihat Panduan →</a>
+    </div>
+    <p class="micro">Sambungan Chrome · Versi <strong>1.0.2</strong> · Portal JDN SpotMe</p>
+  </div>
+  <div class="product-showcase" aria-label="Pratonton panel tetapan SpotMi3">
+    <div class="showcase-head"><div class="showcase-brand"><span class="mini-logo">S3</span> SPOTMI3 <span class="version">v1.0.2</span></div><span style="font-size:11px;color:#8791a2">PANEL TETAPAN</span></div>
+    <div class="showcase-body"><div class="panel-title">🕒 TETAPAN MASA</div><div class="mock-panel">
+      <div class="mock-row"><span>Daftar Masuk</span><span class="mock-time">07:30</span></div>
+      <div class="mock-row"><span>Daftar Keluar</span><span class="mock-time">16:30</span></div>
+      <div class="mock-row"><span>Pergerakan 1</span><span class="mock-time">08:30</span></div>
+      <div class="mock-row"><span>Pergerakan 2</span><span class="mock-time">09:30</span></div>
+      <div class="mock-row"><span>Pergerakan 3</span><span class="mock-time">10:30</span></div>
+      <div class="mock-action">SIMPAN TETAPAN</div>
+    </div></div>
+    <div class="showcase-foot"><span>Tetapan boleh dikonfigurasi</span><span>Akses melalui toolbar Chrome</span></div>
+  </div>
 </div>
-
-</div>
-<div class="preview" aria-label="Ilustrasi paparan tetapan SpotMi3">
-<div class="preview-top"><strong>SPOT-Mi3</strong><span style="font-size:11px;color:#9eb1c9">PANEL TETAPAN</span></div>
-<div class="mock-card">
-<div class="mock-title">🕒 TETAPAN MASA</div>
-<div class="mock-row"><span>Daftar Masuk</span><span class="mock-time">07:30</span></div>
-<div class="mock-row"><span>Daftar Keluar</span><span class="mock-time">16:30</span></div>
-<div class="mock-row"><span>Pergerakan 1</span><span class="mock-time">08:30</span></div>
-<div class="mock-row"><span>Pergerakan 2</span><span class="mock-time">09:30</span></div>
-<div class="mock-row"><span>Pergerakan 3</span><span class="mock-time">10:30</span></div>
-<div class="mock-save">SIMPAN TETAPAN</div>
-</div>
-</div>
-</div>
+<section id="produk">
+  <div class="wrap">
+    <div class="section-top"><div><span class="section-kicker">Produk</span><h2>Alat untuk JDN SpotMe</h2></div><p>Direka untuk memudahkan pengurusan tetapan berkaitan masa kerja dalam portal.</p></div>
+    <article class="product-card">
+      <div class="product-icon">S3</div>
+      <div class="product-info"><h3>SpotMi3 — Pembantu Pengurusan Masa</h3><p>Sambungan Google Chrome untuk membantu mengurus tetapan dan maklumat pada portal JDN SpotMe.</p><div class="tags"><span class="tag">Produktiviti</span><span class="tag">Chrome Extension</span><span class="tag">JDN SpotMe</span></div></div>
+      <div class="product-action"><a class="btn btn-primary" href="https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip">Muat Turun ZIP ↓</a><small>Versi 1.0.2</small></div>
+    </article>
+  </div>
+</section>
 <section id="fungsi">
-<div class="wrap">
-<div class="section-head"><span class="kicker">Direka untuk memudahkan</span><h2>Fungsi utama SpotMi3</h2><p>Semua tetapan penting dihimpunkan dalam satu panel pada pelayar Chrome.</p></div>
-<div class="features">
-<article class="feature"><div class="feature-icon">⏱️</div><h3>Tetapan masa</h3><p>Tetapkan masa daftar masuk, daftar keluar dan masa pergerakan mengikut keperluan.</p></article>
-<article class="feature"><div class="feature-icon">📝</div><h3>Maklumat borang</h3><p>Simpan ulasan, sebab BDR, sebab kelewatan dan catatan tugasan untuk digunakan pada borang.</p></article>
-<article class="feature"><div class="feature-icon">⚙️</div><h3>Tetapan tersimpan</h3><p>Simpan konfigurasi pengguna supaya tidak perlu mengisi semula setiap kali membuka panel.</p></article>
-
-</div>
-</div>
+  <div class="wrap">
+    <div class="section-top"><div><span class="section-kicker">Ciri-ciri</span><h2>Fungsi utama</h2></div><p>Semua tetapan penting dihimpunkan dalam satu panel pada pelayar Chrome.</p></div>
+    <div class="features">
+      <article class="feature"><div class="feature-icon">⏱️</div><h3>Tetapan masa</h3><p>Tetapkan masa daftar masuk, daftar keluar dan masa pergerakan mengikut keperluan.</p></article>
+      <article class="feature"><div class="feature-icon">📝</div><h3>Maklumat borang</h3><p>Simpan ulasan, sebab BDR, sebab kelewatan dan catatan tugasan untuk digunakan pada borang.</p></article>
+      <article class="feature"><div class="feature-icon">⚙️</div><h3>Tetapan tersimpan</h3><p>Simpan konfigurasi pengguna supaya tidak perlu mengisi semula setiap kali membuka panel.</p></article>
+    </div>
+  </div>
 </section>
 <section id="pemasangan">
-<div class="wrap">
-<div class="section-head"><span class="kicker">Mula dalam beberapa langkah</span><h2>Cara pemasangan</h2><p>Pemasangan dibuat sekali sahaja melalui menu Extensions Google Chrome.</p></div>
-<div class="steps">
-<article class="step"><img src="https://github.com/user-attachments/assets/945193c7-9d16-4109-b3be-bc7491595663" alt="Muat turun fail SpotMi3" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 01</span><h3>Muat turun dan ekstrak</h3><p>Klik butang Download ZIP. Selepas selesai, ekstrak fail ZIP ke folder yang mudah dicari dan jangan padam folder tersebut.</p></div></article>
-<article class="step"><img src="https://github.com/user-attachments/assets/1b59de78-4476-4360-8b75-f41914ed7059" alt="Menu Extensions Google Chrome" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 02</span><h3>Buka Extensions</h3><p>Dalam Google Chrome, buka menu tiga titik → Extensions → Manage Extensions. Anda juga boleh terus buka chrome://extensions/.</p></div></article>
-<article class="step"><img src="https://github.com/user-attachments/assets/3479bb61-8877-4a7a-ab43-b60946e51e87" alt="Aktifkan Developer mode" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 03</span><h3>Aktifkan Developer mode</h3><p>Hidupkan suis Developer mode di bahagian kanan atas halaman Extensions.</p></div></article>
-<article class="step"><img src="https://github.com/user-attachments/assets/84bfb6fc-fad8-4f71-88b6-dd70b5e4f000" alt="Load unpacked extension" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 04</span><h3>Load unpacked</h3><p>Klik Load unpacked dan pilih folder SpotMi3 yang telah diekstrak — folder yang mengandungi fail manifest.json.</p></div></article>
-</div>
-<div class="notice"><strong>Nota penting:</strong> SpotMi3 memerlukan Google Chrome dan akses ke portal JDN SpotMe. Kekalkan folder pemasangan di lokasi asal. Selepas pemasangan berjaya, pin ikon SpotMi3 pada toolbar Chrome untuk akses pantas. Pendaftaran dan status lesen diuruskan melalui panel extension.</div>
-</div>
+  <div class="wrap">
+    <div class="section-top"><div><span class="section-kicker">Mula di sini</span><h2>Panduan pemasangan</h2></div><p>Pemasangan dibuat sekali sahaja melalui menu Extensions Google Chrome.</p></div>
+    <div class="steps">
+      <article class="step"><img src="https://github.com/user-attachments/assets/945193c7-9d16-4109-b3be-bc7491595663" alt="Muat turun fail SpotMi3" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 01</span><h3>Muat turun dan ekstrak</h3><p>Klik butang Download ZIP. Selepas selesai, ekstrak fail ZIP ke folder yang mudah dicari dan jangan padam folder tersebut.</p></div></article>
+      <article class="step"><img src="https://github.com/user-attachments/assets/1b59de78-4476-4360-8b75-f41914ed7059" alt="Menu Extensions Google Chrome" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 02</span><h3>Buka Extensions</h3><p>Dalam Google Chrome, buka menu tiga titik → Extensions → Manage Extensions. Anda juga boleh terus buka chrome://extensions/.</p></div></article>
+      <article class="step"><img src="https://github.com/user-attachments/assets/3479bb61-8877-4a7a-ab43-b60946e51e87" alt="Aktifkan Developer mode" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 03</span><h3>Aktifkan Developer mode</h3><p>Hidupkan suis Developer mode di bahagian kanan atas halaman Extensions.</p></div></article>
+      <article class="step"><img src="https://github.com/user-attachments/assets/84bfb6fc-fad8-4f71-88b6-dd70b5e4f000" alt="Load unpacked extension" loading="lazy"><div class="step-body"><span class="step-number">LANGKAH 04</span><h3>Load unpacked</h3><p>Klik Load unpacked dan pilih folder SpotMi3 yang telah diekstrak — folder yang mengandungi fail manifest.json.</p></div></article>
+    </div>
+    <div class="notice"><strong>Nota penting:</strong> SpotMi3 memerlukan Google Chrome dan akses ke portal JDN SpotMe. Kekalkan folder pemasangan di lokasi asal. Selepas pemasangan berjaya, pin ikon SpotMi3 pada toolbar Chrome untuk akses pantas. Pendaftaran dan status lesen diuruskan melalui panel extension.</div>
+  </div>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> SpotMi3 · Pembantu Pengurusan Masa</span></div></footer>
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<footer><div class="wrap footer-inner">© <span id="year"></span>&nbsp; SpotMi3 · Pembantu Pengurusan Masa</div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
