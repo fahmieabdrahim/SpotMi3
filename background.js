@@ -59,7 +59,8 @@ async function refreshLicense(email, currentMonth, reason) {
         paymentLink: data.paymentLink || '',
         licenseCheckedAt: Date.now(),
         lastCheckMonth: currentMonth,
-        lastLicenseCheckReason: reason
+        lastLicenseCheckReason: reason,
+        lastLicenseAttemptDate: localDateKey(new Date())
     };
     await chrome.storage.local.set(snapshot);
     return { ...data, ...snapshot };
@@ -141,8 +142,9 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
         const locallyExpired = !Number.isFinite(cachedExpiry) || cachedExpiry < now.getTime();
         const monthNeedsCheck = license.lastCheckMonth !== currentMonth;
         const expiredRetryDue = locallyExpired && license.lastExpiredRefreshDate !== todayKey;
+        const dailyRetryDue = license.lastLicenseAttemptDate !== todayKey;
 
-        if (monthNeedsCheck || expiredRetryDue || !license.licenseCheckedAt) {
+        if ((monthNeedsCheck && dailyRetryDue) || expiredRetryDue || (!license.licenseCheckedAt && dailyRetryDue)) {
             try {
                 console.log('[SPOT-MI3] Semakan lesen server (' + (monthNeedsCheck ? 'bulanan' : 'pengesahan') + ')...');
                 const data = await refreshLicense(email, currentMonth, monthNeedsCheck ? 'monthly' : 'expired-refresh');
@@ -152,6 +154,10 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
                 }
             } catch (err) {
                 console.error('[SPOT-MI3] Semakan lesen gagal; menggunakan cache yang masih sah sahaja:', err);
+                await chrome.storage.local.set({
+                    lastLicenseAttemptDate: todayKey,
+                    ...(locallyExpired ? { lastExpiredRefreshDate: todayKey } : {})
+                });
                 if (locallyExpired) {
                     setLiveStatus({ lastText: 'Lesen tamat / tidak dapat disahkan. Automasi dihentikan.', state: 'error' });
                     return;
