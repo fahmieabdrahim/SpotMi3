@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
     // 6. Pemeriksaan versi dan muat turun updater rasmi GitHub
-    const SPOTMI3_VERSION = "1.0.1";
+    const SPOTMI3_VERSION = chrome.runtime.getManifest().version;
     const VERSION_URL = "https://raw.githubusercontent.com/fahmieabdrahim/SpotMi3/main/version.json";
     const UPDATER_URL = "https://raw.githubusercontent.com/fahmieabdrahim/SpotMi3/main/SpotMi3-Update.ps1";
     const updateStatus = document.getElementById("updateStatus");
