@@ -1,5 +1,6 @@
 # SpotMi3 updater - Windows PowerShell
 $ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $repoZip = "https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip"
 $tempZip = Join-Path $env:TEMP "SpotMi3-update.zip"
 $tempDir = Join-Path $env:TEMP "SpotMi3-update"
@@ -17,6 +18,11 @@ if ($dialog.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) {
 }
 $target = $dialog.SelectedPath
 if (-not (Test-Path (Join-Path $target "manifest.json"))) { throw "Folder dipilih tidak mengandungi manifest.json." }
+
+$backup = Join-Path (Split-Path $target -Parent) ("SpotMi3-backup-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+Write-Host "Membuat salinan keselamatan..." -ForegroundColor Cyan
+Copy-Item -LiteralPath $target -Destination $backup -Recurse -Force
+Write-Host "Backup disimpan di: $backup" -ForegroundColor Green
 
 Write-Host "Memuat turun versi terkini..." -ForegroundColor Cyan
 Invoke-WebRequest -Uri $repoZip -OutFile $tempZip
