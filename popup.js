@@ -152,4 +152,68 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         });
     }
+
+
+    // 6. Pemeriksaan versi dan muat turun updater rasmi GitHub
+    const SPOTMI3_VERSION = "1.0.1";
+    const VERSION_URL = "https://raw.githubusercontent.com/fahmieabdrahim/SpotMi3/main/version.json";
+    const UPDATER_URL = "https://raw.githubusercontent.com/fahmieabdrahim/SpotMi3/main/SpotMi3-Update.ps1";
+    const updateStatus = document.getElementById("updateStatus");
+    const updateBtn = document.getElementById("updateBtn");
+    const installedVersion = document.getElementById("installedVersion");
+    if (installedVersion) installedVersion.textContent = "v" + SPOTMI3_VERSION;
+
+    function compareVersions(a, b) {
+        const aa = String(a).split(".").map(Number);
+        const bb = String(b).split(".").map(Number);
+        for (let i = 0; i < Math.max(aa.length, bb.length); i++) {
+            const x = aa[i] || 0, y = bb[i] || 0;
+            if (x !== y) return x - y;
+        }
+        return 0;
+    }
+
+    async function checkSpotMi3Update() {
+        if (!updateStatus || !updateBtn) return;
+        updateStatus.textContent = "Menyemak versi terkini...";
+        try {
+            const response = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const info = await response.json();
+            if (!info.version) throw new Error("Maklumat versi tidak sah");
+            if (compareVersions(info.version, SPOTMI3_VERSION) > 0) {
+                updateStatus.textContent = "Versi baharu v" + info.version + " tersedia. Tekan Update untuk muat turun updater.";
+                updateBtn.textContent = "Muat Turun Update";
+                updateBtn.disabled = false;
+                updateBtn.dataset.available = "true";
+            } else {
+                updateStatus.textContent = "SpotMi3 anda ialah versi terkini.";
+                updateBtn.textContent = "Semak Semula";
+                updateBtn.disabled = false;
+                updateBtn.dataset.available = "false";
+            }
+        } catch (error) {
+            updateStatus.textContent = "Tidak dapat menyemak kemas kini. Cuba semula kemudian.";
+            updateBtn.textContent = "Cuba Semula";
+            updateBtn.disabled = false;
+            updateBtn.dataset.available = "error";
+        }
+    }
+
+    if (updateBtn) {
+        updateBtn.addEventListener("click", async () => {
+            if (updateBtn.dataset.available === "true") {
+                try {
+                    await chrome.downloads.download({url: UPDATER_URL, filename: "SpotMi3-Update.ps1", saveAs: true});
+                    updateStatus.textContent = "Updater dimuat turun. Jalankan SpotMi3-Update.ps1 dan pilih folder extension.";
+                } catch (error) {
+                    updateStatus.textContent = "Muat turun gagal. Semak kebenaran muat turun Chrome.";
+                }
+            } else {
+                await checkSpotMi3Update();
+            }
+        });
+    }
+    checkSpotMi3Update();
+
 });
