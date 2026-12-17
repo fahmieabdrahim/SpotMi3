@@ -1,4 +1,4 @@
 {
-  "version": "1.0.3",
-  "releaseNotes": "Penyelarasan status lesen Popup dan Floating Buddy serta pengesahan lesen sebelum automasi."
+  "version": "1.0.4",
+  "releaseNotes": "Cache lesen tempatan, sekatan automasi selepas tamat tempoh, semakan server berjadual dan amaran pembaharuan 5 hari."
 }
