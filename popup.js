@@ -111,6 +111,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                 let statusLabel = (resData.type === "PRO") ? "Berbayar" : "Percubaan";
                 if (footerStatus) footerStatus.textContent = statusLabel;
                 if (footerExpiry) footerExpiry.textContent = expiryFormatted;
+                await chrome.storage.local.set({
+                    licenseStatus: "ACTIVE",
+                    licenseType: resData.type || "TRIAL",
+                    licenseExpiry: resData.expiryDate || "",
+                    licenseCheckedAt: Date.now()
+                });
 
                 // Jika baki 3 hari atau kurang, tunjuk peringatan atas menu
                 if (resData.daysLeft !== undefined && resData.daysLeft <= 3 && resData.daysLeft >= 0) {
@@ -126,16 +132,28 @@ document.addEventListener('DOMContentLoaded', async () => {
                     chrome.storage.local.set({ dailyToken: resData.dailyToken, tokenDate: todayStr });
                 }
 
-            } else {
-                // JIKA TAMAT TEMPOH
+            } else if (resData.status === "EXPIRED") {
+                await chrome.storage.local.set({
+                    licenseStatus: "EXPIRED",
+                    licenseType: "",
+                    licenseExpiry: resData.expiryDate || "",
+                    licenseCheckedAt: Date.now()
+                });
                 if (footerStatus) {
-                    footerStatus.innerHTML = `Langganan anda telah tamat. <a href="${resData.paymentLink}" target="_blank" style="color: #d9534f; font-weight: bold; text-decoration: underline;">Buat Bayaran Di Sini</a>`;
+                    const payLink = resData.paymentLink || "https://toyyibpay.com";
+                    footerStatus.innerHTML = `Langganan anda telah tamat. <a href="${payLink}" target="_blank" style="color: #d9534f; font-weight: bold; text-decoration: underline;">Buat Bayaran Di Sini</a>`;
                 }
+                if (footerExpiry) footerExpiry.textContent = expiryFormatted;
+                if (alertBanner) alertBanner.style.display = "none";
+            } else {
+                await chrome.storage.local.set({ licenseStatus: "UNKNOWN", licenseCheckedAt: Date.now() });
+                if (footerStatus) footerStatus.textContent = "Status lesen tidak dapat disahkan";
                 if (footerExpiry) footerExpiry.textContent = expiryFormatted;
                 if (alertBanner) alertBanner.style.display = "none";
             }
 
         } catch (err) {
+            await chrome.storage.local.set({ licenseStatus: "UNKNOWN", licenseCheckedAt: Date.now() });
             if (footerStatus) footerStatus.textContent = "Gagal berhubung dengan pelayan";
         }
     }
