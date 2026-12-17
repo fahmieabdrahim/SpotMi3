@@ -23,6 +23,36 @@ function setLiveStatus(patch) {
 
 const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzcNd7EcLGEBxuwl4CYmjqLbdJpsRXJM4D709lvCFY3IN-HE4Z8Fm_KdQuO111nJnHM/exec";
 
+// Segerakkan status lesen ketika Chrome bermula atau extension dikemas kini.
+async function refreshLicenseStatus() {
+    const res = await chrome.storage.local.get(["userEmail", "userName"]);
+    const email = (res.userEmail || "").trim();
+    if (!email) {
+        await chrome.storage.local.set({ licenseStatus: "UNKNOWN" });
+        return;
+    }
+
+    try {
+        const response = await fetch(`${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&name=${encodeURIComponent(res.userName || "Pengguna Baru")}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        if (data.status !== "ACTIVE" && data.status !== "EXPIRED") {
+            throw new Error(data.message || "Respons status lesen tidak sah");
+        }
+
+        await chrome.storage.local.set({
+            licenseStatus: data.status,
+            licenseType: data.type || "",
+            licenseExpiry: data.expiryDate || "",
+            licenseCheckedAt: Date.now()
+        });
+    } catch (error) {
+        await chrome.storage.local.set({ licenseStatus: "UNKNOWN", licenseCheckedAt: Date.now() });
+        console.error("[SPOT-MI3] Gagal menyegerakkan status lesen:", error);
+    }
+}
+
 // 1. Fungsi Utama: Menjadualkan Semua Alarm (Dengan Jitter Saat Rawak)
 function scheduleAllAlarms() {
     chrome.storage.local.get(null, (res) => {
@@ -75,11 +105,13 @@ chrome.runtime.onInstalled.addListener(() => {
     chrome.power.requestKeepAwake('system');
     chrome.alarms.clearAll();
     scheduleAllAlarms();
+    refreshLicenseStatus();
 });
 
 chrome.runtime.onStartup.addListener(() => {
     chrome.power.requestKeepAwake('system');
     scheduleAllAlarms();
+    refreshLicenseStatus();
 });
 
 // 3. Listener untuk Update Tetapan dari Popup
