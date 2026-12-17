@@ -152,13 +152,40 @@ function setFloatingBuddyAnim(el, animClass) {
     }
 }
 
+let buddyRouteTimer = null;
+let buddyContextInvalid = false;
+
+function stopBuddyMonitor() {
+    buddyContextInvalid = true;
+    if (buddyRouteTimer) {
+        clearInterval(buddyRouteTimer);
+        buddyRouteTimer = null;
+    }
+}
+
 function renderFloatingBuddy() {
+    if (buddyContextInvalid) return;
     ensureFloatingBuddy();
     if (!isPegawaiDashboard()) return;
-    if (!chrome || !chrome.storage || !chrome.storage.local) return;
 
-    chrome.storage.local.get(['nextWaiting', 'liveStatus'], (st) => {
-        const btn = document.getElementById('spotmi3-page-btn');
+    try {
+        if (!chrome || !chrome.storage || !chrome.storage.local) {
+            stopBuddyMonitor();
+            return;
+        }
+
+        chrome.storage.local.get(['nextWaiting', 'liveStatus'], (st) => {
+            try {
+                if (chrome.runtime.lastError) {
+                    stopBuddyMonitor();
+                    return;
+                }
+            } catch (e) {
+                stopBuddyMonitor();
+                return;
+            }
+
+            const btn = document.getElementById('spotmi3-page-btn');
         const stateEl = document.getElementById('spotmi3-buddy-state');
         const doneEl = document.getElementById('spotmi3-buddy-done');
         const nextEl = document.getElementById('spotmi3-buddy-next');
@@ -201,8 +228,12 @@ function renderFloatingBuddy() {
         stateEl.style.color = '#1e7e34';
         doneEl.textContent = doneText;
         doneEl.style.color = doneColor;
-        nextEl.textContent = `Menunggu: ${nextText}`;
-    });
+            nextEl.textContent = `Menunggu: ${nextText}`;
+        });
+    } catch (error) {
+        // Extension mungkin telah di-Reload ketika tab SpotMe masih terbuka.
+        stopBuddyMonitor();
+    }
 }
 
 // Pantau navigasi SPA (Angular router pushState / popstate / hashchange)
@@ -234,7 +265,14 @@ history.replaceState = function (...args) {
 
 window.addEventListener('popstate', () => setTimeout(checkRouteForBuddy, 50));
 window.addEventListener('hashchange', () => setTimeout(checkRouteForBuddy, 50));
-setInterval(checkRouteForBuddy, 1000);
+buddyRouteTimer = setInterval(() => {
+    if (buddyContextInvalid) return;
+    try {
+        checkRouteForBuddy();
+    } catch (error) {
+        stopBuddyMonitor();
+    }
+}, 1000);
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', renderFloatingBuddy);
@@ -242,12 +280,16 @@ if (document.readyState === 'loading') {
     renderFloatingBuddy();
 }
 
-if (chrome && chrome.storage && chrome.storage.onChanged) {
-    chrome.storage.onChanged.addListener((changes, area) => {
-        if (area === 'local' && (changes.liveStatus || changes.nextWaiting)) {
-            renderFloatingBuddy();
-        }
-    });
+try {
+    if (chrome && chrome.storage && chrome.storage.onChanged) {
+        chrome.storage.onChanged.addListener((changes, area) => {
+            if (!buddyContextInvalid && area === 'local' && (changes.liveStatus || changes.nextWaiting)) {
+                renderFloatingBuddy();
+            }
+        });
+    }
+} catch (error) {
+    stopBuddyMonitor();
 }
 
 function notifyStatus(message, state = 'info') {
