@@ -19,7 +19,7 @@
 footer{margin-top:10px;padding:25px 0;color:#8992a2;font-size:11px}.footer-inner{display:flex;justify-content:center;text-align:center}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) 220px;gap:8px;padding:55px 0}.hero-image{max-width:230px}.section-top{align-items:flex-start;flex-direction:column}.features{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;overflow:visible;padding-bottom:0}.step img{height:210px;max-height:210px}}
 @media(max-width:560px){.wrap{width:calc(100% - 30px)}.site-header{height:66px}.hero{grid-template-columns:1fr;gap:26px;padding:43px 0}.hero-image{justify-self:center;max-width:220px;margin-top:0}.lead{font-size:15px}.features{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;padding-bottom:8px}.step img{height:185px;max-height:185px}.product-card{grid-template-columns:54px 1fr;gap:13px;padding:16px}.product-icon{width:52px;height:52px;font-size:21px}.product-action{grid-column:1/-1;align-items:stretch}.product-action .btn{width:100%}.showcase-body{padding:14px}}
-</style>
+.hero-zoom{position:relative;justify-self:end;width:100%;max-width:250px;margin:19px 0 0;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:center}.hero-zoom .hero-image{width:100%;max-width:none;margin:0}.zoom-hint{display:block;margin-top:6px;color:#64748b;font-size:11px}.image-modal{display:none;position:fixed;inset:0;z-index:9999;background:#0b1220eF;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}.image-modal.show{display:flex}.image-modal img{max-width:min(92vw,1100px);max-height:90vh;object-fit:contain;background:white;border-radius:12px;box-shadow:0 20px 70px #0008}.modal-close{position:absolute;top:18px;right:24px;border:0;background:transparent;color:white;font-size:38px;cursor:pointer}@media(max-width:760px){.hero-zoom{justify-self:center;max-width:220px;margin-top:0}}</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap"><div class="brand"><img src="https://avatars.githubusercontent.com/u/13995011?v=4" alt="Logo"><div class="brand-copy"><strong>SpotMi3</strong><span>Plugin Google Chrome</span></div></div></div></header>
@@ -32,7 +32,7 @@ footer{margin-top:10px;padding:25px 0;color:#8992a2;font-size:11px}.footer-inner
       <a class="btn btn-primary" href="https://github.com/fahmieabdrahim/SpotMi3/archive/refs/heads/main.zip">Muat Turun</a>
     </div>
     </div>
-  <img class="hero-image" src="assets/spotmi3-popup.webp" alt="Paparan borang dan tetapan masa SpotMi3">
+  <button class="hero-zoom" type="button" aria-label="Besarkan gambar SpotMi3" onclick="openHeroImage()"><img class="hero-image" src="assets/spotmi3-popup.webp" alt="Paparan borang dan tetapan masa SpotMi3"><span class="zoom-hint">Klik untuk besarkan ⤢</span></button>
 </div>
 <section id="fungsi">
   <div class="wrap">
@@ -55,7 +55,8 @@ footer{margin-top:10px;padding:25px 0;color:#8992a2;font-size:11px}.footer-inner
   </div>
 </section>
 </main>
+<div class="image-modal" id="heroImageModal" onclick="closeHeroImage(event)" aria-hidden="true"><button class="modal-close" type="button" aria-label="Tutup" onclick="closeHeroImage(event)">×</button><img src="assets/spotmi3-popup.webp" alt="Paparan SpotMi3 diperbesar"></div>
 <footer><div class="wrap footer-inner">© <span id="year"></span>&nbsp; SpotMi3 · Pembantu Pengurusan Masa</div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();function openHeroImage(){const m=document.getElementById("heroImageModal");m.classList.add("show");m.setAttribute("aria-hidden","false")}function closeHeroImage(e){if(e.target.id==="heroImageModal"||e.target.classList.contains("modal-close")){const m=document.getElementById("heroImageModal");m.classList.remove("show");m.setAttribute("aria-hidden","true")}}</script>
 </body>
 </html>
