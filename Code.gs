@@ -52,7 +52,7 @@ function doGet(e) {
         const expiry = new Date(now.getTime() + TRIAL_DAYS * DAY_MS);
         sh.appendRow([now, name, email, "", "trial", expiry]);
 
-        return json__({
+        return json_({
           status: "ACTIVE",
           type: "TRIAL",
           name: name,
