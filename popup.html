@@ -8,10 +8,12 @@
     /* KUNCI SAIZ TETINGKAP UNTUK MAC & WINDOWS */
     html {
       width: 350px !important;
-      height: 580px !important;
+      min-height: 100vh !important;
+      height: auto !important;
       margin: 0 !important;
       padding: 0 !important;
-      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
     }
 
     body { 
@@ -20,7 +22,7 @@
       margin: 0 !important;
       padding: 15px !important; 
       box-sizing: border-box !important;
-      overflow-y: scroll !important; /* Paksa ruang skrol di Mac & Windows */
+      overflow-y: auto !important;
       overflow-x: hidden !important;
       font-family: 'Segoe UI', sans-serif; 
       font-size: 13px; 

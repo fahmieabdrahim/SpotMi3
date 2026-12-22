@@ -1,5 +1,5 @@
 // Pastikan PC tidak tidur supaya alarm boleh berfungsi.
-chrome.power.requestKeepAwake('system');
+chrome.power.requestKeepAwake('display');
 
 function formatActionLabel(actionName) {
     const labels = {
@@ -192,7 +192,9 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
         triggerAutomation(finalAction, res);
     });
 
-    setTimeout(scheduleAllAlarms, 5000);
+    // Jadualkan alarm seterusnya terus; jangan bergantung pada setTimeout
+    // kerana Manifest V3 boleh menamatkan service worker ketika idle.
+    scheduleAllAlarms();
 });
 
 function triggerAutomation(action, data) {
@@ -201,8 +203,10 @@ function triggerAutomation(action, data) {
             setLiveStatus({ lastText: 'Tab SpotMe tidak dibuka', state: 'error' });
             return;
         }
-        const tabId = tabs[0].id;
-        chrome.tabs.update(tabId, { active: true }, () => executeScriptAndSend(tabId, action, data));
+        // Jalankan pada tab SpotMe tanpa menjadikannya tab aktif.
+        // Pengguna boleh terus bekerja pada tab lain.
+        const target = tabs.find(tab => tab.status === 'complete') || tabs[0];
+        executeScriptAndSend(target.id, action, data);
     });
 }
 
