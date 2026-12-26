@@ -1,5 +1,5 @@
 // Pastikan PC tidak tidur supaya alarm boleh berfungsi.
-chrome.power.requestKeepAwake('system');
+chrome.power.requestKeepAwake('display');
 
 function formatActionLabel(actionName) {
     const labels = {
@@ -84,7 +84,7 @@ function scheduleAllAlarms() {
             const targetDate = new Date();
             targetDate.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
             if (targetDate <= new Date()) targetDate.setDate(targetDate.getDate() + 1);
-            const finalTime = targetDate.getTime() + Math.floor(Math.random() * 59 * 1000);
+            const finalTime = targetDate.getTime();
             chrome.alarms.create(task.name, { when: finalTime });
             upcoming.push({ name: task.name, when: finalTime });
             console.log('[SPOT-MI3] Alarm ' + task.name + ' diset: ' + new Date(finalTime).toLocaleString());
@@ -98,13 +98,13 @@ function scheduleAllAlarms() {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
-    chrome.power.requestKeepAwake('system');
+    chrome.power.requestKeepAwake('display');
     chrome.alarms.clearAll();
     scheduleAllAlarms();
 });
 
 chrome.runtime.onStartup.addListener(() => {
-    chrome.power.requestKeepAwake('system');
+    chrome.power.requestKeepAwake('display');
     scheduleAllAlarms();
 });
 
