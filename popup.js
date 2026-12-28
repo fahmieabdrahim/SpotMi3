@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             
             // Semak status lesen di latar belakang
-            await checkAndUpdateLicenseStatus(savedEmail);
+            await checkAndUpdateLicenseStatus(savedEmail, data.userName || '');
         }
     });
 
@@ -107,16 +107,39 @@ document.addEventListener('DOMContentLoaded', async () => {
         return new Date(value).getTime();
     }
 
-    async function checkAndUpdateLicenseStatus(email) {
+    async function checkAndUpdateLicenseStatus(email, name) {
         const footerEmail = document.getElementById("footerEmail");
         const footerStatus = document.getElementById("footerStatus");
         const footerExpiry = document.getElementById("footerExpiry");
         const alertBanner = document.getElementById("alertBanner");
         if (footerEmail) footerEmail.textContent = email;
 
-        const cached = await chrome.storage.local.get([
+        // Segarkan maklumat lesen daripada server supaya pautan pembaharuan
+        // tersedia walaupun lesen telah tamat. Kekalkan cache jika rangkaian gagal.
+        let cached = await chrome.storage.local.get([
             "licenseStatus", "licenseType", "licenseExpiry", "paymentLink"
         ]);
+        try {
+            const response = await fetch(
+                `${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&name=${encodeURIComponent(name || "")}`,
+                { cache: "no-store" }
+            );
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const license = await response.json();
+            if (license && ["ACTIVE", "EXPIRED"].includes(license.status)) {
+                const refreshed = {
+                    licenseStatus: license.status,
+                    licenseType: license.type || "",
+                    licenseExpiry: license.expiryDate || "",
+                    paymentLink: license.paymentLink || "",
+                    licenseCheckedAt: Date.now()
+                };
+                await chrome.storage.local.set(refreshed);
+                cached = { ...cached, ...refreshed };
+            }
+        } catch (error) {
+            console.warn("[SpotMi3] Gagal menyegarkan maklumat lesen:", error);
+        }
         const expiryTime = expiryTimestamp(cached.licenseExpiry);
         const now = Date.now();
         let status = cached.licenseStatus || "UNKNOWN";
