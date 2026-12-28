@@ -1,4 +1,4 @@
 {
-  "version": "1.0.4",
-  "releaseNotes": "Cache lesen tempatan, sekatan automasi selepas tamat tempoh, semakan server berjadual dan amaran pembaharuan 5 hari."
+  "version": "1.0.5",
+  "releaseNotes": "Penyelarasan versi 1.0.5; kemas kini integrasi lesen dan pembaharuan SpotMi3."
 }
