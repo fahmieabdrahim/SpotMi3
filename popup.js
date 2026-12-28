@@ -107,6 +107,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         return new Date(value).getTime();
     }
 
+    function isValidPaymentLink(value) {
+        try {
+            const url = new URL(String(value || ""));
+            return url.protocol === "https:" && /(^|\\.)toyyibpay\\.com$/i.test(url.hostname);
+        } catch (_) {
+            return false;
+        }
+    }
+
     async function checkAndUpdateLicenseStatus(email, name) {
         const footerEmail = document.getElementById("footerEmail");
         const footerStatus = document.getElementById("footerStatus");
@@ -160,7 +169,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (alertBanner && daysLeft >= 0 && daysLeft <= 5) {
                 alertBanner.textContent = "";
                 alertBanner.append(document.createTextNode("⚠️ Langganan akan tamat dalam " + daysLeft + " hari lagi. "));
-                if (cached.paymentLink && cached.paymentLink.startsWith("https://toyyibpay.com/")) {
+                if (isValidPaymentLink(cached.paymentLink)) {
                     const link = document.createElement("a");
                     link.href = cached.paymentLink;
                     link.target = "_blank";
@@ -176,7 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } else if (status === "EXPIRED") {
             if (footerStatus) {
                 footerStatus.textContent = "Langganan tamat";
-                if (cached.paymentLink && cached.paymentLink.startsWith("https://toyyibpay.com/")) {
+                if (isValidPaymentLink(cached.paymentLink)) {
                     const link = document.createElement("a");
                     link.href = cached.paymentLink;
                     link.target = "_blank";
