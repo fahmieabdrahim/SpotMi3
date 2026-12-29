@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const response = await fetch(`${GAS_WEB_APP_URL}?action=create_bill&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name || "")}`, { cache: "no-store" });
                     if (!response.ok) throw new Error("HTTP " + response.status);
                     const result = await response.json();
-                    if (result.status !== "OK" || !isValidPaymentLink(result.paymentLink)) throw new Error(result.message || "Pautan pembayaran tidak tersedia.");
+                    if (!["OK", "PENDING"].includes(String(result.status || "").toUpperCase()) || !isValidPaymentLink(result.paymentLink)) throw new Error(result.message || "Pautan pembayaran tidak tersedia.");
                     await chrome.tabs.create({ url: result.paymentLink }); link.textContent = "Langgan Bulanan RM10";
                 } catch (error) { console.error("[SpotMi3] Gagal mendapatkan bil:", error); link.textContent = "Gagal — cuba lagi"; alert(error.message || "Pautan pembayaran tidak dapat diperoleh."); }
                 finally { link.style.pointerEvents = "auto"; }
