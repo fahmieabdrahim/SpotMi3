@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     link.href = cached.paymentLink;
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
-                    link.textContent = " — Buat bayaran";
+                    link.textContent = " Langgan";
                     link.style.cssText = "color:#d9534f;font-weight:bold;text-decoration:underline;";
                     footerStatus.append(link);
                 }
