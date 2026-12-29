@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     function isValidPaymentLink(value) {
         try {
             const url = new URL(String(value || ""));
-            return url.protocol === "https:" && /(^|\\.)toyyibpay\\.com$/i.test(url.hostname);
+            return url.protocol === "https:" && /(^|\.)toyyibpay\.com$/i.test(url.hostname);
         } catch (_) {
             return false;
         }
