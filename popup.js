@@ -119,89 +119,44 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function checkAndUpdateLicenseStatus(email, name) {
         const footerEmail = document.getElementById("footerEmail");
         const footerStatus = document.getElementById("footerStatus");
-        const footerExpiry = document.getElementById("footerExpiry");
         const alertBanner = document.getElementById("alertBanner");
-        if (footerEmail) footerEmail.textContent = email;
-
-        // Segarkan maklumat lesen daripada server supaya pautan pembaharuan
-        // tersedia walaupun lesen telah tamat. Kekalkan cache jika rangkaian gagal.
-        let cached = await chrome.storage.local.get([
-            "licenseStatus", "licenseType", "licenseExpiry", "paymentLink"
-        ]);
+        if (footerEmail) { footerEmail.textContent = email; footerEmail.href = "mailto:" + email; }
+        if (alertBanner) alertBanner.style.display = "none";
+        let cached = await chrome.storage.local.get(["licenseStatus", "licenseType", "licenseExpiry"]);
         try {
-            const response = await fetch(
-                `${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&name=${encodeURIComponent(name || "")}`,
-                { cache: "no-store" }
-            );
+            const response = await fetch(`${GAS_WEB_APP_URL}?email=${encodeURIComponent(email)}&name=${encodeURIComponent(name || "")}`, { cache: "no-store" });
             if (!response.ok) throw new Error("HTTP " + response.status);
             const license = await response.json();
-            if (license && ["ACTIVE", "EXPIRED"].includes(license.status)) {
-                const refreshed = {
-                    licenseStatus: license.status,
-                    licenseType: license.type || "",
-                    licenseExpiry: license.expiryDate || "",
-                    paymentLink: license.paymentLink || "",
-                    licenseCheckedAt: Date.now()
-                };
-                await chrome.storage.local.set(refreshed);
-                cached = { ...cached, ...refreshed };
-            }
-        } catch (error) {
-            console.warn("[SpotMi3] Gagal menyegarkan maklumat lesen:", error);
-        }
+            if (!license || !["ACTIVE", "EXPIRED"].includes(license.status)) throw new Error("Respons lesen tidak sah");
+            const refreshed = { licenseStatus: license.status, licenseType: license.type || "", licenseExpiry: license.expiryDate || "", licenseCheckedAt: Date.now() };
+            await chrome.storage.local.set(refreshed);
+            cached = { ...cached, ...refreshed };
+        } catch (error) { console.warn("[SpotMi3] Gagal menyegarkan status lesen:", error); }
         const expiryTime = expiryTimestamp(cached.licenseExpiry);
-        const now = Date.now();
         let status = cached.licenseStatus || "UNKNOWN";
-        if (status === "ACTIVE" && (!Number.isFinite(expiryTime) || expiryTime < now)) {
-            status = "EXPIRED";
-            await chrome.storage.local.set({ licenseStatus: "EXPIRED" });
+        if (status === "ACTIVE" && (!Number.isFinite(expiryTime) || expiryTime < Date.now())) { status = "EXPIRED"; await chrome.storage.local.set({ licenseStatus: "EXPIRED" }); }
+        if (!footerStatus) return;
+        footerStatus.replaceChildren();
+        if (status === "ACTIVE") { footerStatus.textContent = cached.licenseType === "PRO" ? "Berbayar" : "Percubaan"; return; }
+        if (status === "EXPIRED") {
+            footerStatus.append(document.createTextNode("Langganan tamat · "));
+            const link = document.createElement("a"); link.href = "#"; link.textContent = "Langgan Bulanan RM10";
+            link.style.cssText = "color:#2676c9;text-decoration:underline;cursor:pointer;";
+            link.addEventListener("click", async (event) => {
+                event.preventDefault(); link.textContent = "Sedang mendapatkan pautan..."; link.style.pointerEvents = "none";
+                try {
+                    const response = await fetch(`${GAS_WEB_APP_URL}?action=create_bill&email=${encodeURIComponent(email)}&name=${encodeURIComponent(name || "")}`, { cache: "no-store" });
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    const result = await response.json();
+                    if (result.status !== "OK" || !isValidPaymentLink(result.paymentLink)) throw new Error(result.message || "Pautan pembayaran tidak tersedia.");
+                    await chrome.tabs.create({ url: result.paymentLink }); link.textContent = "Langgan Bulanan RM10";
+                } catch (error) { console.error("[SpotMi3] Gagal mendapatkan bil:", error); link.textContent = "Gagal — cuba lagi"; alert(error.message || "Pautan pembayaran tidak dapat diperoleh."); }
+                finally { link.style.pointerEvents = "auto"; }
+            });
+            footerStatus.append(link); return;
         }
-
-        const expiryFormatted = Number.isFinite(expiryTime)
-            ? new Date(expiryTime).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
-            : "-";
-        if (footerExpiry) footerExpiry.textContent = expiryFormatted;
-
-        if (status === "ACTIVE") {
-            const statusLabel = cached.licenseType === "PRO" ? "Berbayar" : "Percubaan";
-            if (footerStatus) footerStatus.textContent = statusLabel;
-            const daysLeft = Math.ceil((expiryTime - now) / 86400000);
-            if (alertBanner && daysLeft >= 0 && daysLeft <= 5) {
-                alertBanner.textContent = "";
-                alertBanner.append(document.createTextNode("⚠️ Langganan akan tamat dalam " + daysLeft + " hari lagi. "));
-                if (isValidPaymentLink(cached.paymentLink)) {
-                    const link = document.createElement("a");
-                    link.href = cached.paymentLink;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = "Langgan Sekarang";
-                    link.style.cssText = "color:#4a90e2;font-weight:bold;";
-                    alertBanner.append(link);
-                }
-                alertBanner.style.display = "block";
-            } else if (alertBanner) {
-                alertBanner.style.display = "none";
-            }
-        } else if (status === "EXPIRED") {
-            if (footerStatus) {
-                footerStatus.textContent = "Langganan tamat";
-                if (isValidPaymentLink(cached.paymentLink)) {
-                    const link = document.createElement("a");
-                    link.href = cached.paymentLink;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    link.textContent = " Langgan";
-                    link.style.cssText = "color:#d9534f;font-weight:bold;text-decoration:underline;";
-                    footerStatus.append(link);
-                }
-            }
-            if (alertBanner) alertBanner.style.display = "none";
-        } else {
-            if (footerStatus) footerStatus.textContent = "Status lesen belum dapat disahkan";
-            if (alertBanner) alertBanner.style.display = "none";
-        }
+        footerStatus.textContent = "Status lesen belum dapat disahkan";
     }
-
     // 5. Simpan Tetapan Asal
     const saveBtn = document.getElementById('saveBtn');
     if (saveBtn) {
